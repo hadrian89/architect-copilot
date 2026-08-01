@@ -1,0 +1,31 @@
+{
+  "title": "Online Banking System (C4 Container)",
+  "type": "c4-container",
+  "groups": [
+    {"id": "sys", "label": "Online Banking System", "style": "default"}
+  ],
+  "nodes": [
+    {"id": "customer", "label": "Customer", "type": "person", "desc": "Retail banking customer"},
+    {"id": "mobile", "label": "Mobile App", "type": "container", "tech": "iOS/Android", "group": "sys"},
+    {"id": "web", "label": "Web App", "type": "container", "tech": "React", "group": "sys"},
+    {"id": "gateway", "label": "API Gateway", "type": "container", "tech": "Kong", "group": "sys"},
+    {"id": "accounts", "label": "Accounts Service", "type": "container", "tech": "Java/Spring", "group": "sys"},
+    {"id": "payments", "label": "Payments Service", "type": "container", "tech": "Java/Spring", "group": "sys"},
+    {"id": "kafka", "label": "Payments Event Bus", "type": "queue", "tech": "Kafka", "group": "sys"},
+    {"id": "db", "label": "Shared Database", "type": "datastore", "tech": "PostgreSQL", "group": "sys"},
+    {"id": "oidc", "label": "Identity Provider", "type": "external", "desc": "External OIDC provider"}
+  ],
+  "edges": [
+    {"from": "customer", "to": "mobile", "label": "uses [HTTPS]"},
+    {"from": "customer", "to": "web", "label": "uses [HTTPS]"},
+    {"from": "mobile", "to": "gateway", "label": "calls [JSON/HTTPS]"},
+    {"from": "web", "to": "gateway", "label": "calls [JSON/HTTPS]"},
+    {"from": "gateway", "to": "accounts", "label": "routes to"},
+    {"from": "gateway", "to": "payments", "label": "routes to"},
+    {"from": "payments", "to": "kafka", "label": "publishes", "style": "dashed"},
+    {"from": "accounts", "to": "db", "label": "reads/writes"},
+    {"from": "payments", "to": "db", "label": "reads/writes"},
+    {"from": "mobile", "to": "oidc", "label": "authenticates via", "style": "dashed"},
+    {"from": "web", "to": "oidc", "label": "authenticates via", "style": "dashed"}
+  ]
+}

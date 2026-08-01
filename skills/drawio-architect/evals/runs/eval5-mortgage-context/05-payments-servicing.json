@@ -1,0 +1,20 @@
+{
+  "title": "Mortgage Platform — Payments & Servicing Integrations (detail)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "escrow", "label": "Escrow / Settlement", "type": "external"},
+    {"id": "wire", "label": "Wire Transfer Network", "type": "external"},
+    {"id": "servicing", "label": "Loan Servicing System", "type": "external"},
+    {"id": "investor", "label": "Investor Delivery", "type": "external"},
+    {"id": "custodian", "label": "Document Custodian", "type": "external"}
+  ],
+  "edges": [
+    {"from": "platform", "to": "escrow", "label": "initiates settlement"},
+    {"from": "platform", "to": "wire", "label": "wires funds"},
+    {"from": "platform", "to": "servicing", "label": "hands off loan"},
+    {"from": "platform", "to": "investor", "label": "delivers loan package"},
+    {"from": "platform", "to": "custodian", "label": "stores original docs"}
+  ]
+}

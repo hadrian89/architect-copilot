@@ -1,0 +1,32 @@
+flowchart LR
+  %% AWS Deployment — RAG Chatbot
+  user(["User"])
+  cf["CloudFront"]
+  subgraph vpc["VPC"]
+    apigw["API Gateway"]
+    lambda["Orchestrator<br/><i>Lambda</i>"]
+    bedrock["Bedrock"]
+    opensearch[("Vector Index<br/><i>OpenSearch</i>")]
+    s3[("Document Store<br/><i>S3</i>")]
+    ddb[("Session Store<br/><i>DynamoDB</i>")]
+  end
+  user -->|"HTTPS"| cf
+  cf -->|"routes"| apigw
+  apigw -->|"invokes"| lambda
+  lambda -->|"invokes model"| bedrock
+  lambda -.->|"vector search"| opensearch
+  lambda -.->|"reads documents"| s3
+  lambda -.->|"session state"| ddb
+  classDef aws_compute fill:#ED7100,color:#FFFFFF,stroke:#333;
+  classDef aws_ml fill:#01A88D,color:#FFFFFF,stroke:#333;
+  classDef aws_network fill:#8C4FFF,color:#FFFFFF,stroke:#333;
+  classDef aws_storage fill:#7AA116,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  class user person;
+  class cf aws_network;
+  class apigw aws_network;
+  class lambda aws_compute;
+  class bedrock aws_ml;
+  class opensearch aws_storage;
+  class s3 aws_storage;
+  class ddb aws_storage;

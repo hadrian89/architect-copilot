@@ -1,0 +1,22 @@
+{
+  "title": "Mortgage Platform — Credit & Identity Integrations (detail)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "equifax", "label": "Credit Bureau — Equifax", "type": "external"},
+    {"id": "experian", "label": "Credit Bureau — Experian", "type": "external"},
+    {"id": "transunion", "label": "Credit Bureau — TransUnion", "type": "external"},
+    {"id": "idverify", "label": "Identity Verification", "type": "external"},
+    {"id": "fraudcheck", "label": "Fraud Check", "type": "external"},
+    {"id": "kycaml", "label": "KYC/AML Screening", "type": "external"}
+  ],
+  "edges": [
+    {"from": "platform", "to": "equifax", "label": "pulls credit report"},
+    {"from": "platform", "to": "experian", "label": "pulls credit report"},
+    {"from": "platform", "to": "transunion", "label": "pulls credit report"},
+    {"from": "platform", "to": "idverify", "label": "verifies identity"},
+    {"from": "platform", "to": "fraudcheck", "label": "runs fraud check"},
+    {"from": "platform", "to": "kycaml", "label": "screens applicant"}
+  ]
+}

@@ -1,0 +1,18 @@
+flowchart LR
+  %% Mortgage Platform — Income & Employment Integrations (detail)
+  platform["Mortgage Origination Platform"]
+  payroll["Payroll Verification"]
+  employment["Employment Verification"]
+  irs4506c["IRS Tax Transcript (4506-C)"]
+  bankagg["Bank Statement Aggregator"]
+  platform -->|"verifies payroll"| payroll
+  platform -->|"verifies employment"| employment
+  platform -->|"retrieves tax transcript"| irs4506c
+  platform -->|"aggregates bank statements"| bankagg
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class platform system;
+  class payroll external;
+  class employment external;
+  class irs4506c external;
+  class bankagg external;

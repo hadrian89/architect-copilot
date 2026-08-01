@@ -1,0 +1,18 @@
+{
+  "title": "Mortgage Platform — Income & Employment Integrations (detail)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "payroll", "label": "Payroll Verification", "type": "external"},
+    {"id": "employment", "label": "Employment Verification", "type": "external"},
+    {"id": "irs4506c", "label": "IRS Tax Transcript (4506-C)", "type": "external"},
+    {"id": "bankagg", "label": "Bank Statement Aggregator", "type": "external"}
+  ],
+  "edges": [
+    {"from": "platform", "to": "payroll", "label": "verifies payroll"},
+    {"from": "platform", "to": "employment", "label": "verifies employment"},
+    {"from": "platform", "to": "irs4506c", "label": "retrieves tax transcript"},
+    {"from": "platform", "to": "bankagg", "label": "aggregates bank statements"}
+  ]
+}

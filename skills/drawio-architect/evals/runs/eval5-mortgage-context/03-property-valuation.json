@@ -1,0 +1,20 @@
+{
+  "title": "Mortgage Platform — Property & Valuation Integrations (detail)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "avm", "label": "AVM Provider", "type": "external"},
+    {"id": "amc", "label": "Appraisal Management Company", "type": "external"},
+    {"id": "titleco", "label": "Title Company", "type": "external"},
+    {"id": "flood", "label": "Flood Zone Determination", "type": "external"},
+    {"id": "recorder", "label": "County Recorder", "type": "external"}
+  ],
+  "edges": [
+    {"from": "platform", "to": "avm", "label": "requests valuation"},
+    {"from": "platform", "to": "amc", "label": "orders appraisal"},
+    {"from": "platform", "to": "titleco", "label": "orders title search"},
+    {"from": "platform", "to": "flood", "label": "checks flood zone"},
+    {"from": "platform", "to": "recorder", "label": "queries records"}
+  ]
+}

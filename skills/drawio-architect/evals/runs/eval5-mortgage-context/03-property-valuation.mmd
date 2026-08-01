@@ -1,0 +1,21 @@
+flowchart LR
+  %% Mortgage Platform — Property & Valuation Integrations (detail)
+  platform["Mortgage Origination Platform"]
+  avm["AVM Provider"]
+  amc["Appraisal Management Company"]
+  titleco["Title Company"]
+  flood["Flood Zone Determination"]
+  recorder["County Recorder"]
+  platform -->|"requests valuation"| avm
+  platform -->|"orders appraisal"| amc
+  platform -->|"orders title search"| titleco
+  platform -->|"checks flood zone"| flood
+  platform -->|"queries records"| recorder
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class platform system;
+  class avm external;
+  class amc external;
+  class titleco external;
+  class flood external;
+  class recorder external;

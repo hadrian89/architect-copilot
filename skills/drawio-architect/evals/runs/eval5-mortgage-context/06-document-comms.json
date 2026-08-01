@@ -1,0 +1,20 @@
+{
+  "title": "Mortgage Platform — Document & Comms Integrations (detail)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "esign", "label": "E-Signature", "type": "external"},
+    {"id": "docgen", "label": "Document Generation", "type": "external"},
+    {"id": "portal", "label": "Borrower Portal Notifications", "type": "external"},
+    {"id": "emailsms", "label": "Email/SMS Gateway", "type": "external"},
+    {"id": "crm", "label": "CRM", "type": "external"}
+  ],
+  "edges": [
+    {"from": "platform", "to": "esign", "label": "sends for signature"},
+    {"from": "platform", "to": "docgen", "label": "generates documents"},
+    {"from": "platform", "to": "portal", "label": "notifies borrower"},
+    {"from": "platform", "to": "emailsms", "label": "sends notifications"},
+    {"from": "platform", "to": "crm", "label": "syncs status"}
+  ]
+}

@@ -1,0 +1,21 @@
+flowchart LR
+  %% Mortgage Platform — Document & Comms Integrations (detail)
+  platform["Mortgage Origination Platform"]
+  esign["E-Signature"]
+  docgen["Document Generation"]
+  portal["Borrower Portal Notifications"]
+  emailsms["Email/SMS Gateway"]
+  crm["CRM"]
+  platform -->|"sends for signature"| esign
+  platform -->|"generates documents"| docgen
+  platform -->|"notifies borrower"| portal
+  platform -->|"sends notifications"| emailsms
+  platform -->|"syncs status"| crm
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class platform system;
+  class esign external;
+  class docgen external;
+  class portal external;
+  class emailsms external;
+  class crm external;

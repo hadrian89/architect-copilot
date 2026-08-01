@@ -1,0 +1,34 @@
+{
+  "title": "Agentic AI System — Supervisor with Retrieval/Analysis/Report Subagents",
+  "type": "agentic",
+  "groups": [
+    {"id": "agents", "label": "Agent runtime (trust boundary)", "style": "trust"},
+    {"id": "tools", "label": "Tool / MCP boundary", "style": "default"}
+  ],
+  "nodes": [
+    {"id": "user", "label": "User", "type": "person", "desc": "Submits task"},
+    {"id": "guard_in", "label": "Input Guardrail", "type": "guardrail", "desc": "PII, injection, policy checks", "group": "agents"},
+    {"id": "orch", "label": "Supervisor Orchestrator", "type": "orchestrator", "tech": "frontier model", "desc": "Plans, routes, aggregates", "group": "agents"},
+    {"id": "agent_retrieval", "label": "Retrieval Subagent", "type": "agent", "tech": "mid-tier model", "group": "agents"},
+    {"id": "agent_analysis", "label": "Analysis Subagent", "type": "agent", "tech": "mid-tier model", "group": "agents"},
+    {"id": "agent_report", "label": "Report-Writer Subagent", "type": "agent", "tech": "mid-tier model", "group": "agents"},
+    {"id": "guard_out", "label": "Output Guardrail", "type": "guardrail", "desc": "Grounding, safety, format", "group": "agents"},
+    {"id": "memory", "label": "Vector Memory Store", "type": "datastore", "tech": "vector DB", "group": "tools"},
+    {"id": "tool_search", "label": "MCP: Web Search", "type": "tool", "group": "tools"},
+    {"id": "tool_jira", "label": "MCP: Jira", "type": "tool", "group": "tools"}
+  ],
+  "edges": [
+    {"from": "user", "to": "guard_in", "label": "request"},
+    {"from": "guard_in", "to": "orch", "label": "validated task"},
+    {"from": "orch", "to": "agent_retrieval", "label": "delegates"},
+    {"from": "orch", "to": "agent_analysis", "label": "delegates"},
+    {"from": "orch", "to": "agent_report", "label": "delegates"},
+    {"from": "orch", "to": "memory", "label": "reads/writes", "style": "dashed"},
+    {"from": "agent_retrieval", "to": "tool_search", "label": "calls tool", "style": "dashed"},
+    {"from": "agent_report", "to": "tool_jira", "label": "calls tool", "style": "dashed"},
+    {"from": "agent_retrieval", "to": "guard_out", "label": "draft"},
+    {"from": "agent_analysis", "to": "guard_out", "label": "draft"},
+    {"from": "agent_report", "to": "guard_out", "label": "draft"},
+    {"from": "guard_out", "to": "user", "label": "validated response"}
+  ]
+}

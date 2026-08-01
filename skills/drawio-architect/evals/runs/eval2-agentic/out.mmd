@@ -1,0 +1,44 @@
+flowchart LR
+  %% Agentic AI System — Supervisor with Retrieval/Analysis/Report Subagents
+  user(["User"])
+  subgraph agents["Agent runtime (trust boundary)"]
+    guard_in["Input Guardrail"]
+    orch["Supervisor Orchestrator<br/><i>frontier model</i>"]
+    agent_retrieval["Retrieval Subagent<br/><i>mid-tier model</i>"]
+    agent_analysis["Analysis Subagent<br/><i>mid-tier model</i>"]
+    agent_report["Report-Writer Subagent<br/><i>mid-tier model</i>"]
+    guard_out["Output Guardrail"]
+  end
+  subgraph tools["Tool / MCP boundary"]
+    memory[("Vector Memory Store<br/><i>vector DB</i>")]
+    tool_search["MCP: Web Search"]
+    tool_jira["MCP: Jira"]
+  end
+  user -->|"request"| guard_in
+  guard_in -->|"validated task"| orch
+  orch -->|"delegates"| agent_retrieval
+  orch -->|"delegates"| agent_analysis
+  orch -->|"delegates"| agent_report
+  orch -.->|"reads/writes"| memory
+  agent_retrieval -.->|"calls tool"| tool_search
+  agent_report -.->|"calls tool"| tool_jira
+  agent_retrieval -->|"draft"| guard_out
+  agent_analysis -->|"draft"| guard_out
+  agent_report -->|"draft"| guard_out
+  guard_out -->|"validated response"| user
+  classDef agent fill:#6A3FBF,color:#FFFFFF,stroke:#333;
+  classDef datastore fill:#2E7D32,color:#FFFFFF,stroke:#333;
+  classDef guardrail fill:#C62828,color:#FFFFFF,stroke:#333;
+  classDef orchestrator fill:#4527A0,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  classDef tool fill:#F57C00,color:#FFFFFF,stroke:#333;
+  class user person;
+  class guard_in guardrail;
+  class orch orchestrator;
+  class agent_retrieval agent;
+  class agent_analysis agent;
+  class agent_report agent;
+  class guard_out guardrail;
+  class memory datastore;
+  class tool_search tool;
+  class tool_jira tool;

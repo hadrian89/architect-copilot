@@ -1,0 +1,21 @@
+flowchart LR
+  %% Mortgage Platform — Payments & Servicing Integrations (detail)
+  platform["Mortgage Origination Platform"]
+  escrow["Escrow / Settlement"]
+  wire["Wire Transfer Network"]
+  servicing["Loan Servicing System"]
+  investor["Investor Delivery"]
+  custodian["Document Custodian"]
+  platform -->|"initiates settlement"| escrow
+  platform -->|"wires funds"| wire
+  platform -->|"hands off loan"| servicing
+  platform -->|"delivers loan package"| investor
+  platform -->|"stores original docs"| custodian
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class platform system;
+  class escrow external;
+  class wire external;
+  class servicing external;
+  class investor external;
+  class custodian external;

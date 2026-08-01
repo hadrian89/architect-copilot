@@ -1,0 +1,38 @@
+flowchart LR
+  %% Online Banking System (C4 Container)
+  customer(["Customer"])
+  oidc["Identity Provider"]
+  subgraph sys["Online Banking System"]
+    mobile["Mobile App<br/><i>iOS/Android</i>"]
+    web["Web App<br/><i>React</i>"]
+    gateway["API Gateway<br/><i>Kong</i>"]
+    accounts["Accounts Service<br/><i>Java/Spring</i>"]
+    payments["Payments Service<br/><i>Java/Spring</i>"]
+    kafka{{"Payments Event Bus<br/><i>Kafka</i>"}}
+    db[("Shared Database<br/><i>PostgreSQL</i>")]
+  end
+  customer -->|"uses [HTTPS]"| mobile
+  customer -->|"uses [HTTPS]"| web
+  mobile -->|"calls [JSON/HTTPS]"| gateway
+  web -->|"calls [JSON/HTTPS]"| gateway
+  gateway -->|"routes to"| accounts
+  gateway -->|"routes to"| payments
+  payments -.->|"publishes"| kafka
+  accounts -->|"reads/writes"| db
+  payments -->|"reads/writes"| db
+  mobile -.->|"authenticates via"| oidc
+  web -.->|"authenticates via"| oidc
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#333;
+  classDef datastore fill:#2E7D32,color:#FFFFFF,stroke:#333;
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  classDef queue fill:#00838F,color:#FFFFFF,stroke:#333;
+  class customer person;
+  class mobile container;
+  class web container;
+  class gateway container;
+  class accounts container;
+  class payments container;
+  class kafka queue;
+  class db datastore;
+  class oidc external;

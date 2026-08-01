@@ -1,0 +1,28 @@
+{
+  "title": "Mortgage Origination Platform — Context Overview (integration categories)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "applicant", "label": "Applicant", "type": "person"},
+    {"id": "loan_officer", "label": "Loan Officer", "type": "person"},
+    {"id": "underwriter", "label": "Underwriter", "type": "person"},
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "cat_credit", "label": "Credit & Identity (6 systems)", "type": "external", "desc": "See 01-credit-identity.drawio"},
+    {"id": "cat_income", "label": "Income & Employment (4 systems)", "type": "external", "desc": "See 02-income-employment.drawio"},
+    {"id": "cat_property", "label": "Property & Valuation (5 systems)", "type": "external", "desc": "See 03-property-valuation.drawio"},
+    {"id": "cat_gov", "label": "Government & Compliance (5 systems)", "type": "external", "desc": "See 04-gov-compliance.drawio"},
+    {"id": "cat_payments", "label": "Payments & Servicing (5 systems)", "type": "external", "desc": "See 05-payments-servicing.drawio"},
+    {"id": "cat_docs", "label": "Document & Comms (5 systems)", "type": "external", "desc": "See 06-document-comms.drawio"}
+  ],
+  "edges": [
+    {"from": "applicant", "to": "platform", "label": "submits application"},
+    {"from": "loan_officer", "to": "platform", "label": "processes application"},
+    {"from": "underwriter", "to": "platform", "label": "reviews & decisions"},
+    {"from": "platform", "to": "cat_credit", "label": "integrates with (6)", "style": "dashed"},
+    {"from": "platform", "to": "cat_income", "label": "integrates with (4)", "style": "dashed"},
+    {"from": "platform", "to": "cat_property", "label": "integrates with (5)", "style": "dashed"},
+    {"from": "platform", "to": "cat_gov", "label": "integrates with (5)", "style": "dashed"},
+    {"from": "platform", "to": "cat_payments", "label": "integrates with (5)", "style": "dashed"},
+    {"from": "platform", "to": "cat_docs", "label": "integrates with (5)", "style": "dashed"}
+  ]
+}

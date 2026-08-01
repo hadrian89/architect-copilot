@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d1" name="Mortgage Platform — Government &amp; Compliance Integrations (detail)">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1"
+      connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600"
+      pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Mortgage Platform — Government &amp; Compliance Integrations (detail)" style="text;html=1;fontSize=18;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="10" width="520" height="30" as="geometry"/></mxCell>
+        <mxCell id="platform" value="Mortgage Origination Platform" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="40" y="380" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="fanniemae" value="Fannie Mae (Desktop Underwriter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="100" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="freddiemac" value="Freddie Mac (Loan Product Advisor)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="240" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="hmda" value="HMDA Reporting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="380" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="mers" value="MERS Registry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="520" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="statelic" value="State Licensing Registry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="660" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="e0" value="submits for underwriting" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="platform" target="fanniemae"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="submits for underwriting" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="platform" target="freddiemac"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="reports" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="platform" target="hmda"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="registers loan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="platform" target="mers"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="verifies licensing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="platform" target="statelic"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="legend-title" value="Legend" style="text;html=1;fontStyle=1;fontSize=12;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="820" width="100" height="20" as="geometry"/></mxCell>
+        <mxCell id="legend-external" value="external" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="40" y="850" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="legend-system" value="system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="190" y="850" width="120" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

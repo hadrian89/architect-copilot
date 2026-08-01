@@ -1,0 +1,27 @@
+{
+  "title": "AWS Deployment — RAG Chatbot",
+  "type": "deployment",
+  "iconSet": "aws",
+  "groups": [
+    {"id": "vpc", "label": "VPC", "style": "cloud"}
+  ],
+  "nodes": [
+    {"id": "user", "label": "User", "type": "person"},
+    {"id": "cf", "label": "CloudFront", "type": "aws.network"},
+    {"id": "apigw", "label": "API Gateway", "type": "aws.network", "group": "vpc"},
+    {"id": "lambda", "label": "Orchestrator", "type": "aws.compute", "tech": "Lambda", "group": "vpc"},
+    {"id": "bedrock", "label": "Bedrock", "type": "aws.ml", "desc": "Foundation model", "group": "vpc"},
+    {"id": "opensearch", "label": "Vector Index", "type": "aws.storage", "tech": "OpenSearch", "group": "vpc"},
+    {"id": "s3", "label": "Document Store", "type": "aws.storage", "tech": "S3", "group": "vpc"},
+    {"id": "ddb", "label": "Session Store", "type": "aws.storage", "tech": "DynamoDB", "group": "vpc"}
+  ],
+  "edges": [
+    {"from": "user", "to": "cf", "label": "HTTPS"},
+    {"from": "cf", "to": "apigw", "label": "routes"},
+    {"from": "apigw", "to": "lambda", "label": "invokes"},
+    {"from": "lambda", "to": "bedrock", "label": "invokes model"},
+    {"from": "lambda", "to": "opensearch", "label": "vector search", "style": "dashed"},
+    {"from": "lambda", "to": "s3", "label": "reads documents", "style": "dashed"},
+    {"from": "lambda", "to": "ddb", "label": "session state", "style": "dashed"}
+  ]
+}

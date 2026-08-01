@@ -1,0 +1,34 @@
+flowchart LR
+  %% Mortgage Origination Platform — Context Overview (integration categories)
+  applicant(["Applicant"])
+  loan_officer(["Loan Officer"])
+  underwriter(["Underwriter"])
+  platform["Mortgage Origination Platform"]
+  cat_credit["Credit & Identity (6 systems)"]
+  cat_income["Income & Employment (4 systems)"]
+  cat_property["Property & Valuation (5 systems)"]
+  cat_gov["Government & Compliance (5 systems)"]
+  cat_payments["Payments & Servicing (5 systems)"]
+  cat_docs["Document & Comms (5 systems)"]
+  applicant -->|"submits application"| platform
+  loan_officer -->|"processes application"| platform
+  underwriter -->|"reviews & decisions"| platform
+  platform -.->|"integrates with (6)"| cat_credit
+  platform -.->|"integrates with (4)"| cat_income
+  platform -.->|"integrates with (5)"| cat_property
+  platform -.->|"integrates with (5)"| cat_gov
+  platform -.->|"integrates with (5)"| cat_payments
+  platform -.->|"integrates with (5)"| cat_docs
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class applicant person;
+  class loan_officer person;
+  class underwriter person;
+  class platform system;
+  class cat_credit external;
+  class cat_income external;
+  class cat_property external;
+  class cat_gov external;
+  class cat_payments external;
+  class cat_docs external;

@@ -1,0 +1,119 @@
+{
+  "title": "Agentic AI \u2014 Tiered Supervisor Pattern (template)",
+  "groups": [
+    {
+      "id": "agents",
+      "label": "Agent runtime (trust boundary)",
+      "style": "trust"
+    },
+    {
+      "id": "tools",
+      "label": "Tool / MCP boundary",
+      "style": "default"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "type": "person"
+    },
+    {
+      "id": "guard_in",
+      "label": "Input Guardrail",
+      "type": "guardrail",
+      "group": "agents"
+    },
+    {
+      "id": "orch",
+      "label": "Supervisor Orchestrator",
+      "type": "orchestrator",
+      "group": "agents"
+    },
+    {
+      "id": "agent_research",
+      "label": "Research Subagent",
+      "type": "agent",
+      "group": "agents"
+    },
+    {
+      "id": "agent_code",
+      "label": "Code Subagent",
+      "type": "agent",
+      "group": "agents"
+    },
+    {
+      "id": "guard_out",
+      "label": "Output Guardrail",
+      "type": "guardrail",
+      "group": "agents"
+    },
+    {
+      "id": "memory",
+      "label": "Memory Store",
+      "type": "datastore",
+      "group": "tools"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP Servers",
+      "type": "tool",
+      "group": "tools"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "guard_in",
+      "label": "request"
+    },
+    {
+      "from": "guard_in",
+      "to": "orch",
+      "label": "validated task"
+    },
+    {
+      "from": "orch",
+      "to": "agent_research",
+      "label": "delegates"
+    },
+    {
+      "from": "orch",
+      "to": "agent_code",
+      "label": "delegates"
+    },
+    {
+      "from": "agent_research",
+      "to": "mcp",
+      "label": "calls tools",
+      "style": "dashed"
+    },
+    {
+      "from": "agent_code",
+      "to": "mcp",
+      "label": "calls tools",
+      "style": "dashed"
+    },
+    {
+      "from": "orch",
+      "to": "memory",
+      "label": "reads/writes",
+      "style": "dashed"
+    },
+    {
+      "from": "agent_research",
+      "to": "guard_out",
+      "label": "draft"
+    },
+    {
+      "from": "agent_code",
+      "to": "guard_out",
+      "label": "draft"
+    },
+    {
+      "from": "guard_out",
+      "to": "user",
+      "label": "validated response"
+    }
+  ]
+}

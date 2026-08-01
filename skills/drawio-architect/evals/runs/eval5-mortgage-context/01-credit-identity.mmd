@@ -1,0 +1,24 @@
+flowchart LR
+  %% Mortgage Platform — Credit & Identity Integrations (detail)
+  platform["Mortgage Origination Platform"]
+  equifax["Credit Bureau — Equifax"]
+  experian["Credit Bureau — Experian"]
+  transunion["Credit Bureau — TransUnion"]
+  idverify["Identity Verification"]
+  fraudcheck["Fraud Check"]
+  kycaml["KYC/AML Screening"]
+  platform -->|"pulls credit report"| equifax
+  platform -->|"pulls credit report"| experian
+  platform -->|"pulls credit report"| transunion
+  platform -->|"verifies identity"| idverify
+  platform -->|"runs fraud check"| fraudcheck
+  platform -->|"screens applicant"| kycaml
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class platform system;
+  class equifax external;
+  class experian external;
+  class transunion external;
+  class idverify external;
+  class fraudcheck external;
+  class kycaml external;

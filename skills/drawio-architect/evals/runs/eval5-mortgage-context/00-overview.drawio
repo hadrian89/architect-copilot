@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d1" name="Mortgage Origination Platform — Context Overview (integration categories)">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1"
+      connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600"
+      pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Mortgage Origination Platform — Context Overview (integration categories)" style="text;html=1;fontSize=18;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="10" width="820" height="30" as="geometry"/></mxCell>
+        <mxCell id="applicant" value="Applicant" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="40" y="310" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="loan_officer" value="Loan Officer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="40" y="450" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="underwriter" value="Underwriter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="40" y="590" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="platform" value="Mortgage Origination Platform" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="450" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="cat_credit" value="Credit &amp; Identity (6 systems)&#10;&#10;See 01-credit-identity.drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="640" y="100" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="cat_income" value="Income &amp; Employment (4 systems)&#10;&#10;See 02-income-employment.drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="640" y="520" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="cat_property" value="Property &amp; Valuation (5 systems)&#10;&#10;See 03-property-valuation.drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="640" y="800" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="cat_gov" value="Government &amp; Compliance (5 systems)&#10;&#10;See 04-gov-compliance.drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="640" y="380" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="cat_payments" value="Payments &amp; Servicing (5 systems)&#10;&#10;See 05-payments-servicing.drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="640" y="660" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="cat_docs" value="Document &amp; Comms (5 systems)&#10;&#10;See 06-document-comms.drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="640" y="240" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="e0" value="submits application" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="applicant" target="platform"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="processes application" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="loan_officer" target="platform"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="reviews &amp; decisions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="underwriter" target="platform"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="integrates with (6)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;dashed=1;" edge="1" parent="1" source="platform" target="cat_credit"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="integrates with (4)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;dashed=1;" edge="1" parent="1" source="platform" target="cat_income"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="integrates with (5)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;dashed=1;" edge="1" parent="1" source="platform" target="cat_property"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="integrates with (5)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;dashed=1;" edge="1" parent="1" source="platform" target="cat_gov"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="integrates with (5)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;dashed=1;" edge="1" parent="1" source="platform" target="cat_payments"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="integrates with (5)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;strokeColor=#555555;fontColor=#333333;fontSize=11;dashed=1;" edge="1" parent="1" source="platform" target="cat_docs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="legend-title" value="Legend" style="text;html=1;fontStyle=1;fontSize=12;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="960" width="100" height="20" as="geometry"/></mxCell>
+        <mxCell id="legend-external" value="external" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="40" y="990" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="legend-person" value="person" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="190" y="990" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="legend-system" value="system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="340" y="990" width="120" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

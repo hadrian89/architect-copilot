@@ -1,0 +1,20 @@
+{
+  "title": "Mortgage Platform — Government & Compliance Integrations (detail)",
+  "type": "c4-context",
+  "groups": [],
+  "nodes": [
+    {"id": "platform", "label": "Mortgage Origination Platform", "type": "system"},
+    {"id": "fanniemae", "label": "Fannie Mae (Desktop Underwriter)", "type": "external"},
+    {"id": "freddiemac", "label": "Freddie Mac (Loan Product Advisor)", "type": "external"},
+    {"id": "hmda", "label": "HMDA Reporting", "type": "external"},
+    {"id": "mers", "label": "MERS Registry", "type": "external"},
+    {"id": "statelic", "label": "State Licensing Registry", "type": "external"}
+  ],
+  "edges": [
+    {"from": "platform", "to": "fanniemae", "label": "submits for underwriting"},
+    {"from": "platform", "to": "freddiemac", "label": "submits for underwriting"},
+    {"from": "platform", "to": "hmda", "label": "reports"},
+    {"from": "platform", "to": "mers", "label": "registers loan"},
+    {"from": "platform", "to": "statelic", "label": "verifies licensing"}
+  ]
+}

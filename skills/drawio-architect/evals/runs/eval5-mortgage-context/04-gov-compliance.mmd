@@ -1,0 +1,21 @@
+flowchart LR
+  %% Mortgage Platform — Government & Compliance Integrations (detail)
+  platform["Mortgage Origination Platform"]
+  fanniemae["Fannie Mae (Desktop Underwriter)"]
+  freddiemac["Freddie Mac (Loan Product Advisor)"]
+  hmda["HMDA Reporting"]
+  mers["MERS Registry"]
+  statelic["State Licensing Registry"]
+  platform -->|"submits for underwriting"| fanniemae
+  platform -->|"submits for underwriting"| freddiemac
+  platform -->|"reports"| hmda
+  platform -->|"registers loan"| mers
+  platform -->|"verifies licensing"| statelic
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#333;
+  class platform system;
+  class fanniemae external;
+  class freddiemac external;
+  class hmda external;
+  class mers external;
+  class statelic external;
