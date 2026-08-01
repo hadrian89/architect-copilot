@@ -128,7 +128,49 @@ def compute_positions(spec):
         for n in col:
             x, y = pos[n["id"]]
             pos[n["id"]] = (x, y + shift)
-    return pos
+    return pos, layers
+
+
+def compute_endpoints(spec, pos, layers):
+    """Spread edge anchor points along source/target boundaries so parallel
+    edges don't overlay each other's initial/final orthogonal segments.
+
+    For each source, edges are ranked by target y-position and exit points
+    are spaced evenly along the right edge (forward) or top edge (back).
+    Same treatment for incoming edges on the target's left/top boundary.
+    """
+    edges = spec.get("edges", [])
+    idset = {n["id"] for n in spec.get("nodes", [])}
+    valid = [i for i, e in enumerate(edges)
+             if e.get("from") in idset and e.get("to") in idset]
+
+    by_source: dict[str, list[int]] = defaultdict(list)
+    by_target: dict[str, list[int]] = defaultdict(list)
+    for i in valid:
+        by_source[edges[i]["from"]].append(i)
+        by_target[edges[i]["to"]].append(i)
+    for idxs in by_source.values():
+        idxs.sort(key=lambda i: (pos[edges[i]["to"]][1], pos[edges[i]["to"]][0]))
+    for idxs in by_target.values():
+        idxs.sort(key=lambda i: (pos[edges[i]["from"]][1], pos[edges[i]["from"]][0]))
+
+    ep: dict[int, dict[str, tuple[float, float]]] = {i: {} for i in valid}
+    for src, idxs in by_source.items():
+        n = len(idxs)
+        for rank, i in enumerate(idxs):
+            back = layers[edges[i]["to"]] < layers[src]
+            frac = (rank + 1) / (n + 1)
+            # back edges leave from top of source (edge loops up and over);
+            # forward and same-layer edges leave from right side.
+            ep[i]["exit"] = (frac, 0.0) if back else (1.0, frac)
+    for tgt, idxs in by_target.items():
+        n = len(idxs)
+        for rank, i in enumerate(idxs):
+            back = layers[tgt] < layers[edges[i]["from"]]
+            frac = (rank + 1) / (n + 1)
+            # back edges enter target from the top too, so the loop reads as a U-turn.
+            ep[i]["entry"] = (frac, 0.0) if back else (0.0, frac)
+    return ep
 
 
 def group_boxes(spec, pos):
@@ -173,8 +215,9 @@ def node_label(n):
 
 
 def render(spec):
-    pos = compute_positions(spec)
+    pos, layers = compute_positions(spec)
     boxes = group_boxes(spec, pos)
+    endpoints = compute_endpoints(spec, pos, layers)
     cells = []
 
     # groups first (behind nodes)
@@ -193,8 +236,14 @@ def render(spec):
 
     # edges
     for i, e in enumerate(spec.get("edges", [])):
-        style = EDGE_STYLE_DASHED if e.get("style") == "dashed" else EDGE_STYLE_SOLID
-        cells.append(edge_cell(f'e{i}', e.get("label", ""), style, e["from"], e["to"]))
+        base = EDGE_STYLE_DASHED if e.get("style") == "dashed" else EDGE_STYLE_SOLID
+        anchors = endpoints.get(i)
+        if anchors:
+            ex, ey = anchors["exit"]
+            ax, ay = anchors["entry"]
+            base += (f"exitX={ex:.3f};exitY={ey:.3f};exitDx=0;exitDy=0;"
+                     f"entryX={ax:.3f};entryY={ay:.3f};entryDx=0;entryDy=0;")
+        cells.append(edge_cell(f'e{i}', e.get("label", ""), base, e["from"], e["to"]))
 
     # title
     all_x = [p[0] for p in pos.values()] or [0]
