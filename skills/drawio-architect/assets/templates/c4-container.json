@@ -1,0 +1,22 @@
+{
+  "title": "C4 Container Diagram (template)",
+  "type": "c4-container",
+  "groups": [
+    {"id": "sys", "label": "Example System (system boundary)", "style": "default"}
+  ],
+  "nodes": [
+    {"id": "user", "label": "Customer", "type": "person", "desc": "Uses the product"},
+    {"id": "spa", "label": "Web App", "type": "container", "tech": "React", "group": "sys"},
+    {"id": "api", "label": "API Application", "type": "container", "tech": "Python/FastAPI", "group": "sys"},
+    {"id": "db", "label": "Database", "type": "datastore", "tech": "PostgreSQL", "group": "sys"},
+    {"id": "events", "label": "Event Bus", "type": "queue", "tech": "Kafka", "group": "sys"},
+    {"id": "idp", "label": "Identity Provider", "type": "external", "desc": "OIDC"}
+  ],
+  "edges": [
+    {"from": "user", "to": "spa", "label": "uses [HTTPS]"},
+    {"from": "spa", "to": "api", "label": "calls [JSON/HTTPS]"},
+    {"from": "api", "to": "db", "label": "reads/writes"},
+    {"from": "api", "to": "events", "label": "publishes", "style": "dashed"},
+    {"from": "spa", "to": "idp", "label": "authenticates", "style": "dashed"}
+  ]
+}

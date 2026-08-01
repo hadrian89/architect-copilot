@@ -1,0 +1,26 @@
+flowchart LR
+  %% C4 Container Diagram (template)
+  user(["Customer"])
+  idp["Identity Provider"]
+  subgraph sys["Example System (system boundary)"]
+    spa["Web App<br/><i>React</i>"]
+    api["API Application<br/><i>Python/FastAPI</i>"]
+    db[("Database<br/><i>PostgreSQL</i>")]
+    events{{"Event Bus<br/><i>Kafka</i>"}}
+  end
+  user -->|"uses [HTTPS]"| spa
+  spa -->|"calls [JSON/HTTPS]"| api
+  api -->|"reads/writes"| db
+  api -.->|"publishes"| events
+  spa -.->|"authenticates"| idp
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#333;
+  classDef datastore fill:#2E7D32,color:#FFFFFF,stroke:#333;
+  classDef external fill:#999999,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  classDef queue fill:#00838F,color:#FFFFFF,stroke:#333;
+  class user person;
+  class spa container;
+  class api container;
+  class db datastore;
+  class events queue;
+  class idp external;

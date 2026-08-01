@@ -1,0 +1,38 @@
+flowchart LR
+  %% Agentic AI — Tiered Supervisor Pattern (template)
+  user(["User"])
+  subgraph agents["Agent runtime (trust boundary)"]
+    guard_in["Input Guardrail"]
+    orch["Supervisor Orchestrator<br/><i>frontier model</i>"]
+    agent_research["Research Subagent<br/><i>mid-tier model</i>"]
+    agent_code["Code Subagent<br/><i>mid-tier model</i>"]
+    guard_out["Output Guardrail"]
+  end
+  subgraph tools["Tool / MCP boundary"]
+    memory[("Memory Store<br/><i>vector + KV</i>")]
+    mcp["MCP Servers"]
+  end
+  user -->|"request"| guard_in
+  guard_in -->|"validated task"| orch
+  orch -->|"delegates"| agent_research
+  orch -->|"delegates"| agent_code
+  agent_research -.->|"calls tools"| mcp
+  agent_code -.->|"calls tools"| mcp
+  orch -.->|"reads/writes"| memory
+  agent_research -->|"draft"| guard_out
+  agent_code -->|"draft"| guard_out
+  guard_out -->|"validated response"| user
+  classDef agent fill:#6A3FBF,color:#FFFFFF,stroke:#333;
+  classDef datastore fill:#2E7D32,color:#FFFFFF,stroke:#333;
+  classDef guardrail fill:#C62828,color:#FFFFFF,stroke:#333;
+  classDef orchestrator fill:#4527A0,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  classDef tool fill:#F57C00,color:#FFFFFF,stroke:#333;
+  class user person;
+  class guard_in guardrail;
+  class orch orchestrator;
+  class agent_research agent;
+  class agent_code agent;
+  class guard_out guardrail;
+  class memory datastore;
+  class mcp tool;

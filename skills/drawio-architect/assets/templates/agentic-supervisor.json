@@ -1,0 +1,30 @@
+{
+  "title": "Agentic AI — Tiered Supervisor Pattern (template)",
+  "type": "agentic",
+  "groups": [
+    {"id": "agents", "label": "Agent runtime (trust boundary)", "style": "trust"},
+    {"id": "tools", "label": "Tool / MCP boundary", "style": "default"}
+  ],
+  "nodes": [
+    {"id": "user", "label": "User", "type": "person", "desc": "Submits task"},
+    {"id": "guard_in", "label": "Input Guardrail", "type": "guardrail", "desc": "PII, injection, policy checks", "group": "agents"},
+    {"id": "orch", "label": "Supervisor Orchestrator", "type": "orchestrator", "tech": "frontier model", "desc": "Plans, routes, aggregates", "group": "agents"},
+    {"id": "agent_research", "label": "Research Subagent", "type": "agent", "tech": "mid-tier model", "group": "agents"},
+    {"id": "agent_code", "label": "Code Subagent", "type": "agent", "tech": "mid-tier model", "group": "agents"},
+    {"id": "guard_out", "label": "Output Guardrail", "type": "guardrail", "desc": "Grounding, safety, format", "group": "agents"},
+    {"id": "memory", "label": "Memory Store", "type": "datastore", "tech": "vector + KV", "group": "tools"},
+    {"id": "mcp", "label": "MCP Servers", "type": "tool", "desc": "Search, Git, Jira...", "group": "tools"}
+  ],
+  "edges": [
+    {"from": "user", "to": "guard_in", "label": "request"},
+    {"from": "guard_in", "to": "orch", "label": "validated task"},
+    {"from": "orch", "to": "agent_research", "label": "delegates"},
+    {"from": "orch", "to": "agent_code", "label": "delegates"},
+    {"from": "agent_research", "to": "mcp", "label": "calls tools", "style": "dashed"},
+    {"from": "agent_code", "to": "mcp", "label": "calls tools", "style": "dashed"},
+    {"from": "orch", "to": "memory", "label": "reads/writes", "style": "dashed"},
+    {"from": "agent_research", "to": "guard_out", "label": "draft"},
+    {"from": "agent_code", "to": "guard_out", "label": "draft"},
+    {"from": "guard_out", "to": "user", "label": "validated response"}
+  ]
+}

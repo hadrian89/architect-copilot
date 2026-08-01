@@ -1,0 +1,29 @@
+flowchart LR
+  %% AWS Deployment (template)
+  user(["User"])
+  cf["CloudFront + WAF"]
+  subgraph vpc["VPC (eu-west-2)"]
+    apigw["API Gateway"]
+    svc["Agent Service<br/><i>ECS Fargate</i>"]
+    bedrock["Bedrock AgentCore"]
+    ddb[("Session Store<br/><i>DynamoDB</i>")]
+    s3[("Artifact Bucket<br/><i>S3</i>")]
+  end
+  user -->|"HTTPS"| cf
+  cf -->|"routes"| apigw
+  apigw -->|"invokes"| svc
+  svc -->|"runs agents"| bedrock
+  svc -.->|"state"| ddb
+  svc -.->|"artifacts"| s3
+  classDef aws_compute fill:#ED7100,color:#FFFFFF,stroke:#333;
+  classDef aws_ml fill:#01A88D,color:#FFFFFF,stroke:#333;
+  classDef aws_network fill:#8C4FFF,color:#FFFFFF,stroke:#333;
+  classDef aws_storage fill:#7AA116,color:#FFFFFF,stroke:#333;
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#333;
+  class user person;
+  class cf aws_network;
+  class apigw aws_network;
+  class svc aws_compute;
+  class bedrock aws_ml;
+  class ddb aws_storage;
+  class s3 aws_storage;

@@ -1,0 +1,25 @@
+{
+  "title": "AWS Deployment (template)",
+  "type": "deployment",
+  "iconSet": "aws",
+  "groups": [
+    {"id": "vpc", "label": "VPC (eu-west-2)", "style": "cloud"}
+  ],
+  "nodes": [
+    {"id": "user", "label": "User", "type": "person"},
+    {"id": "cf", "label": "CloudFront + WAF", "type": "aws.network"},
+    {"id": "apigw", "label": "API Gateway", "type": "aws.network", "group": "vpc"},
+    {"id": "svc", "label": "Agent Service", "type": "aws.compute", "tech": "ECS Fargate", "group": "vpc"},
+    {"id": "bedrock", "label": "Bedrock AgentCore", "type": "aws.ml", "group": "vpc"},
+    {"id": "ddb", "label": "Session Store", "type": "aws.storage", "tech": "DynamoDB", "group": "vpc"},
+    {"id": "s3", "label": "Artifact Bucket", "type": "aws.storage", "tech": "S3", "group": "vpc"}
+  ],
+  "edges": [
+    {"from": "user", "to": "cf", "label": "HTTPS"},
+    {"from": "cf", "to": "apigw", "label": "routes"},
+    {"from": "apigw", "to": "svc", "label": "invokes"},
+    {"from": "svc", "to": "bedrock", "label": "runs agents"},
+    {"from": "svc", "to": "ddb", "label": "state", "style": "dashed"},
+    {"from": "svc", "to": "s3", "label": "artifacts", "style": "dashed"}
+  ]
+}
